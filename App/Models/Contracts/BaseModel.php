@@ -29,9 +29,9 @@ abstract class BaseModel{
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         return $stmt->execute();
     }
-    public function findById(int $id): ?array
+    public function findById(int $id, string $primaryKey = 'id'): ?array
     {
-        $query = "SELECT * FROM {$this->table} WHERE id = :id";
+        $query = "SELECT * FROM {$this->table} WHERE {$primaryKey} = :id";
         $stmt = $this->db->prepare($query);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();

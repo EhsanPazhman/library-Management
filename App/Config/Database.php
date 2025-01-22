@@ -14,7 +14,7 @@ class Database{
             $password = '';
             $dsn = "mysql:host=$host;dbname=$dbname;charset=utf8mb4";
             $this->connection = new PDO($dsn, $username, $password);
-            echo "connected";
+            // echo "connected";
         } catch (PDOException $e) {
             die("Database connection failed: " . $e->getMessage());
         }

@@ -1,7 +1,7 @@
 <?php
 function autoload($path){
-    $pathFile = __DIR__ . "/$path.php";
-    var_dump($pathFile);
+    $root = realpath(__DIR__ . "/../") . '/';
+    $pathFile = $root . str_replace(['\\', 'App/'], ['/', ''], $path) . ".php";
     if (file_exists($pathFile)){
         include $pathFile;
     }else{
