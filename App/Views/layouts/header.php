@@ -1,13 +1,12 @@
 <?php
-require_once __DIR__ . "/../../../app/Helpers/Url.php";
-use App\Helpers\Url;
+require_once __DIR__ . "/../../../helpers/url-helpers.php";
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="<?= Url::assets('css/style.css') ?>">
+    <link rel="stylesheet" href="<?= asset_url('css/style.css') ?>">
     <title>LibraryHub</title>
 </head>
 <body>

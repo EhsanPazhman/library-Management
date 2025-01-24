@@ -1,4 +1,4 @@
-    <?php require_once 'layouts/header.php'; ?>
+    <?php include 'layouts/header.php'; ?>
     <main>
         <!-- Hero Section -->
         <section class="hero" id="home">
