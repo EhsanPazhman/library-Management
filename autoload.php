@@ -1,6 +1,6 @@
 <?php
 function autoload($path){
-    $pathFile = "$path.php";
+    $pathFile = __DIR__ ."/$path.php";
     if (file_exists($pathFile)){
         include $pathFile;
     }else{
