@@ -1,4 +1,5 @@
 <?php
+define('BASE_URL', 'http://projects/');
 define('BASEPATH', __DIR__ . '/../');
 include BASEPATH . 'autoload.php';
 include BASEPATH . 'helpers/url-helpers.php';

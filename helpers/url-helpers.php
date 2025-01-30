@@ -1,7 +1,7 @@
 <?php
 function site_url($uri)
 {
-    return 'http://projects/9_project-Library/public/' . $uri;
+    return BASE_URL . ltrim($uri, '/');
 }
 function asset_url($uri)
 {
@@ -11,6 +11,6 @@ function view($path, $data = [])
 {
     extract($data);
     $path = str_replace('.','/',$path);
-    $view_full_path = BASEPATH . "views/$path.php";
+    $view_full_path = BASEPATH . "App/Views/$path.php";
     include_once $view_full_path;
 }
