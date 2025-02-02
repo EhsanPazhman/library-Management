@@ -1,4 +1,5 @@
 <?php
+session_start();
 define('BASE_URL', 'http://projects/');
 define('BASEPATH', __DIR__ . '/../');
 include BASEPATH . 'autoload.php';

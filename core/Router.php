@@ -14,7 +14,7 @@ class Router{
     public function findRoute(Request $request){
         foreach ($this->routes as $route) {
             if(!in_array($request->method(),$route['methods'])){
-                return false;
+                continue; 
             }
             if($this->regex_matched($route)){
                 return $route;
