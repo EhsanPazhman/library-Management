@@ -36,8 +36,8 @@ class Request{
         return $this->ip;
     }
     public function input($key){
-        return $this->input($key) ?? null;
-    }
+        return $this->params[$key] ?? null;
+    }    
     public function uri(){
         return $this->uri;
     }

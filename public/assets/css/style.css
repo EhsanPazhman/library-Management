@@ -31,7 +31,9 @@ nav {
     justify-content: space-between;
     align-items: center;
 }
-
+.flash-message{
+    
+}
 .logo {
     font-size: 1.8rem;
     font-weight: 800;

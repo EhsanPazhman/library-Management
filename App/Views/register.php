@@ -3,11 +3,14 @@
         <div class="auth-card">
         <?php if (!empty($errors)): ?>
     <div class="errors">
-        <?php foreach ($errors as $error): ?>
-            <p style="color: red;"><?= $error ?></p>
+        <?php foreach ($errors as $fieldErrors): ?>
+            <?php foreach ($fieldErrors as $error): ?>
+                <p style="color: red;"><?= htmlspecialchars($error) ?></p>
+            <?php endforeach; ?>
         <?php endforeach; ?>
     </div>
 <?php endif; ?>
+
             <h2>Create Account</h2>
             <form class="auth-form" action="/register" method="POST">
                 <div class="form-group">
@@ -24,7 +27,7 @@
                 </div>
                 <div class="form-group">
                     <label for="email" >Email</label>
-                    <input type="email" id="email" name="email" placeholder="Enter your email">
+                    <input type="text" id="email" name="email" placeholder="Enter your email">
                 </div>
                 
                 <div class="form-group">
@@ -34,7 +37,7 @@
                 <button type="submit" class="auth-button">Create Account</button>
             </form>
             <p class="auth-redirect">
-                Already have an account? <a href="login.html">Sign in</a>
+                Already have an account? <a href="/login">Sign in</a>
             </p>
         </div>
     </main>

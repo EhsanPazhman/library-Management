@@ -1,40 +1,82 @@
 <?php
 namespace App\Utils;
-class Validator {
-    public static function validateRegister($data) {
+
+use App\Models\UserModel;
+
+class Validator
+{
+    public static function validateRegister($data)
+    {
         $errors = [];
-     // Validate First Name
-     if (empty($data['first_name'])) {
-        $errors['first_name'] = "First name is required.";
-    } elseif (strlen($data['first_name']) < 2) {
-        $errors['first_name'] = "First name must be at least 2 characters.";
-    }
-    
-    // Validate Last Name
-    if (empty($data['last_name'])) {
-        $errors['last_name'] = "Last name is required.";
-    } elseif (strlen($data['last_name']) < 2) {
-        $errors['last_name'] = "Last name must be at least 2 characters.";
-    }
-    
-    // Validate Email
-    if (empty($data['email'])) {
-        $errors['email'] = "Email is required.";
-    } elseif (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-        $errors['email'] = "Invalid email format.";
-    }
-    
-    // Validate Phone Number
-    if (empty($data['phone_number'])) {
-        $errors['phone_number'] = "Phone number is required.";
-    }
-    
-    // Validate Password
-    if (empty($data['password'])) {
-        $errors['password'] = "Password is required.";
-    } elseif (strlen($data['password']) < 6) {
-        $errors['password'] = "Password must be at least 6 characters.";
-    }
+
+        // Validate First Name
+        if (empty($data['first_name'])) {
+            $errors['first_name'][] = "First name is required.";
+        } elseif (strlen($data['first_name']) < 2) {
+            $errors['first_name'][] = "First name must be at least 2 characters.";
+        }
+
+        // Validate Last Name
+        if (empty($data['last_name'])) {
+            $errors['last_name'][] = "Last name is required.";
+        } elseif (strlen($data['last_name']) < 2) {
+            $errors['last_name'][] = "Last name must be at least 2 characters.";
+        }
+
+        // Validate Email
+        if (empty($data['email'])) {
+            $errors['email'][] = "Email is required.";
+        } elseif (!self::validateEmail($data['email'])) {
+            $errors['email'][] = "Invalid email format.";
+        } else {
+            $userModel = new UserModel();
+            if ($userModel->existsByEmail($data['email'])) {
+                $errors['email'][] = "Email is already taken.";
+            }
+        }
+
+        // Validate Phone Number
+        if (empty($data['phone_number'])) {
+            $errors['phone_number'][] = "Phone number is required.";
+        } elseif (!preg_match('/^07[0-9]{8}$/', $data['phone_number'])) {
+            $errors['phone_number'][] = "Invalid phone number format. It should start with '07' and have 10 digits.";
+        } else {
+            $userModel = new UserModel();
+            if ($userModel->existsByPhone($data['phone_number'])) {
+                $errors['phone_number'][] = "Phone number is already registered.";
+            }
+        }
+
+        // Validate Password
+        if (empty($data['password'])) {
+            $errors['password'][] = "Password is required.";
+        } elseif (strlen($data['password']) < 6) {
+            $errors['password'][] = "Password must be at least 6 characters.";
+        }
+
         return $errors;
+    }
+
+    public static function validateLogin($data)
+    {
+        $errors = [];
+
+        // Validate Email
+        if (empty($data['email'])) {
+            $errors['email'][] = "Email is required.";
+        } elseif (!self::validateEmail($data['email'])) {
+            $errors['email'][] = "Invalid email format.";
+        }
+
+        // Validate Password
+        if (empty($data['password'])) {
+            $errors['password'][] = "Password is required.";
+        }
+        return $errors;
+    }
+
+    public static function validateEmail(string $email): bool
+    {
+        return filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
     }
 }
