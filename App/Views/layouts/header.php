@@ -24,7 +24,27 @@ require_once __DIR__ . "/../../../helpers/url-helpers.php";
                     <li><a href="/login">Login</a></li>
                     <li><a href="/register">Register</a></li>
                 <?php else: ?>
-                    <li><a href="/logout">Logout</a></li>
+
+                    <button id="profile-button">Profile</button>
+
+                    <div id="profile-container">
+                        <h2>User Profile</h2>
+                        <div id="user-info">
+                            <p><strong>Name:</strong> <?php echo htmlspecialchars($_SESSION['user']['name'] ?? 'Guest'); ?></p>
+                            <p><strong>Email:</strong> <?php echo htmlspecialchars($_SESSION['user']['email'] ?? 'Unknown'); ?></p>
+                            <?php if ($_SESSION['user']['role'] == 'admin') {
+                                echo '<a id="logout-link" href="/admin-panel">admin-panel</a>';
+                            } ?>
+                        </div>
+                        <a id="logout-link" href="/logout">Logout</a>
+                    </div>
+                    <script>
+                        document.getElementById('profile-button').addEventListener('click', function() {
+                            var profileContainer = document.getElementById('profile-container');
+                            profileContainer.style.display = (profileContainer.style.display === 'none' || profileContainer.style.display === '') ? 'block' : 'none';
+                        });
+                    </script>
+
                 <?php endif; ?>
             </ul>
         </nav>

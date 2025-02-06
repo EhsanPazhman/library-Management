@@ -72,7 +72,22 @@ class Validator
         if (empty($data['password'])) {
             $errors['password'][] = "Password is required.";
         }
+
         return $errors;
+    }
+
+    public static function validateCredentials($email, $password)
+    {
+        $errors = [];
+
+        $userModel = new UserModel();
+        $user = $userModel->findByEmail($email);
+
+        if (!$user || !password_verify($password, $user['password'])) {
+            $errors['email'][] = "Invalid email or password.";
+        }
+
+        return [$errors, $user];
     }
 
     public static function validateEmail(string $email): bool

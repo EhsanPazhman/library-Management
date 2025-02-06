@@ -1,9 +1,11 @@
 <?php
+
 namespace App\Controllers;
 
 use App\Utils\Validator;
 use App\Models\UserModel;
 use Core\Request;
+
 class AuthController
 {
     private $user;
@@ -18,39 +20,36 @@ class AuthController
 
     public function login()
     {
-        if ($this->request->method() == 'post') {
+        if ($this->request->method() === 'post') {
             $data = [
                 'email'    => trim($this->request->input('email')),
                 'password' => $this->request->input('password')
             ];
+
             $errors = Validator::validateLogin($data);
             if (!empty($errors)) {
                 return view('login', ['errors' => $errors, 'old' => $data]);
             }
+
             $user = $this->user->findByEmail($data['email']);
-            if (!$user || !password_verify($data['password'], $user['password'])) {
-                $errors['email'][] = "Invalid email or password.";
-                return view('login', ['errors' => $errors, 'old' => $data]);
+            if (!Validator::validateCredentials($data['password'], $user['password'])) {
+                return view('login', [
+                    'errors' => ['email' => ["Invalid email or password."]],
+                    'old'    => $data
+                ]);
             }
-            $_SESSION['user'] = [
-                'id'        => $user['id'],
-                'name'      => $user['first_name'] . ' ' . $user['last_name'],
-                'email'     => $user['email']
-            ];
+
+            $this->setUserSession($user);
             $_SESSION['success'] = "Login successful!";
             return $this->request->redirect('/');
         }
+
         view('login');
     }
-    public function logout()
-    {
-        session_unset();
-        session_destroy();
-        return $this->request->redirect('/login');
-    }
+
     public function register()
     {
-        if ($this->request->method() == 'post') {
+        if ($this->request->method() === 'post') {
             $data = [
                 'first_name'    => trim($this->request->input('first_name')),
                 'last_name'     => trim($this->request->input('last_name')),
@@ -58,14 +57,40 @@ class AuthController
                 'email'         => trim($this->request->input('email')),
                 'password'      => $this->request->input('password')
             ];
+
             $errors = Validator::validateRegister($data);
+            if ($this->user->existsByEmail($data['email'])) {
+                $errors['email'][] = "Email is already taken.";
+            }
             if (!empty($errors)) {
                 return view('register', ['errors' => $errors, 'old' => $data]);
             }
-            $this->user->createUser($data);
+
+            $userId = $this->user->createUser($data);
+            $user = $this->user->findById($userId, 'user_id');
+
+            $this->setUserSession($user);
             $_SESSION['success'] = "Registration successful!";
             return $this->request->redirect('/');
         }
+
         view('register');
+    }
+
+    public function logout()
+    {
+        session_unset();
+        session_destroy();
+        return $this->request->redirect('/login');
+    }
+
+    private function setUserSession(array $user)
+    {
+        $_SESSION['user'] = [
+            'id'    => $user['id'],
+            'name'  => $user['first_name'] . ' ' . $user['last_name'],
+            'email' => $user['email'],
+            'role' => $user['role']
+        ];
     }
 }
