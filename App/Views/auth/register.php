@@ -1,4 +1,4 @@
-<?php require_once 'layouts/header.php'; ?>
+<?php require_once __DIR__ . '/../layouts/header.php'; ?>
     <main class="auth-container">
         <div class="auth-card">
         <?php if (!empty($errors)): ?>

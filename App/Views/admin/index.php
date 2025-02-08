@@ -6,107 +6,13 @@
         <!-- Main Content -->
         <main class="main-content">
             <!-- Header -->
-            <header>
-                <div class="search-bar">
-                    <input type="text" placeholder="Search...">
-                    <i class="fas fa-search"></i>
-                </div>
-                <div class="header-right">
-                    <div class="notifications">
-                        <i class="fas fa-bell"></i>
-                        <span class="badge">3</span>
-                    </div>
-                    <div class="admin-profile">
-                        <img src="https://ui-avatars.com/api/?name=Admin+User" alt="Admin">
-                        <span>Admin User</span>
-                    </div>
-                </div>
-            </header>
-
+            <?php include "layouts/header2.php"; ?>
             <!-- Categories Section -->
-            <section id="categories-section" class="content-section">
-                <div class="section-header">
-                    <h2 class="section-title">Categories</h2>
-                    <a href="#add-category-modal" class="add-button">Add Category</a>
-                </div>
-                <div class="categories-grid">
-                    <div class="category-card">
-                        <h3>Fiction</h3>
-                        <p>Novels, short stories, and other fictional works</p>
-                    </div>
-                    <div class="category-card">
-                        <h3>Non-Fiction</h3>
-                        <p>Educational and informative literature</p>
-                    </div>
-                    <div class="category-card">
-                        <h3>Science Fiction</h3>
-                        <p>Futuristic and scientific themed books</p>
-                    </div>
-                    <div class="category-card">
-                        <h3>Mystery</h3>
-                        <p>Detective stories and thriller novels</p>
-                    </div>
-                </div>
-            </section>
-
+             <?php include 'sections/categories.php' ?>
             <!-- Members Section -->
-            <section id="members-section" class="content-section">
-                <div class="section-header">
-                    <h2 class="section-title">Library Members</h2>
-                    <a href="#add-member-modal" class="add-button">Add Member</a>
-                </div>
-                <div class="members-list">
-                    <div class="member-item">
-                        <img src="https://ui-avatars.com/api/?name=John+Doe" alt="John Doe" class="member-avatar">
-                        <div class="member-info">
-                            <h4>John Doe</h4>
-                            <p>Student Member</p>
-                        </div>
-                    </div>
-                    <div class="member-item">
-                        <img src="https://ui-avatars.com/api/?name=Jane+Smith" alt="Jane Smith" class="member-avatar">
-                        <div class="member-info">
-                            <h4>Jane Smith</h4>
-                            <p>Faculty Member</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
+            <?php include 'sections/members.php' ?>
             <!-- Settings Section -->
-            <section id="settings-section" class="content-section">
-                <h2 class="section-title">Settings</h2>
-                <div class="settings-section">
-                    <div class="settings-group">
-                        <h3>General Settings</h3>
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <h4>Library Name</h4>
-                                <p>Change the name of your library</p>
-                            </div>
-                            <button class="btn btn-primary">Edit</button>
-                        </div>
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <h4>Email Notifications</h4>
-                                <p>Configure email notification settings</p>
-                            </div>
-                            <button class="btn btn-primary">Configure</button>
-                        </div>
-                    </div>
-                    <div class="settings-group">
-                        <h3>System Settings</h3>
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <h4>Backup Database</h4>
-                                <p>Create a backup of your library data</p>
-                            </div>
-                            <button class="btn btn-primary">Backup Now</button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
+            <?php include 'sections/settings.php' ?>
             <!-- Dashboard section -->
             <div class="dashboard">
                 <!-- Stats Cards -->
@@ -241,153 +147,15 @@
             </div>
         </main>
     </div>
-
     <!-- Add Book Modal -->
-    <div id="add-book-modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Add New Book</h2>
-                <a href="#" class="close-modal">&times;</a>
-            </div>
-            <form>
-                <div class="form-group">
-                    <label for="book-title">Book Title</label>
-                    <input type="text" id="book-title" required>
-                </div>
-                <div class="form-group">
-                    <label for="book-author">Author</label>
-                    <input type="text" id="book-author" required>
-                </div>
-                <div class="form-group">
-                    <label for="book-category">Category</label>
-                    <select id="book-category" required>
-                        <option value="">Select Category</option>
-                        <option value="fiction">Fiction</option>
-                        <option value="non-fiction">Non-Fiction</option>
-                        <option value="science-fiction">Science Fiction</option>
-                        <option value="mystery">Mystery</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="book-isbn">ISBN</label>
-                    <input type="text" id="book-isbn" required>
-                </div>
-                <div class="form-group">
-                    <label for="book-description">Description</label>
-                    <textarea id="book-description"></textarea>
-                </div>
-                <div class="form-actions">
-                    <a href="#" class="btn btn-secondary">Cancel</a>
-                    <button type="submit" class="btn btn-primary">Add Book</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
+    <?php include "modals/add_book.php"; ?>
     <!-- Edit Book Modal -->
-    <div id="edit-book-modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Edit Book</h2>
-                <a href="#" class="close-modal">&times;</a>
-            </div>
-            <form>
-                <div class="form-group">
-                    <label for="edit-book-title">Book Title</label>
-                    <input type="text" id="edit-book-title" value="The Great Gatsby" required>
-                </div>
-                <div class="form-group">
-                    <label for="edit-book-author">Author</label>
-                    <input type="text" id="edit-book-author" value="F. Scott Fitzgerald" required>
-                </div>
-                <div class="form-group">
-                    <label for="edit-book-category">Category</label>
-                    <select id="edit-book-category" required>
-                        <option value="fiction" selected>Fiction</option>
-                        <option value="non-fiction">Non-Fiction</option>
-                        <option value="science-fiction">Science Fiction</option>
-                        <option value="mystery">Mystery</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="edit-book-isbn">ISBN</label>
-                    <input type="text" id="edit-book-isbn" value="978-0743273565" required>
-                </div>
-                <div class="form-group">
-                    <label for="edit-book-description">Description</label>
-                    <textarea id="edit-book-description">The Great Gatsby is a 1925 novel by American writer F. Scott Fitzgerald.</textarea>
-                </div>
-                <div class="form-actions">
-                    <a href="#" class="btn btn-secondary">Cancel</a>
-                    <button type="submit" class="btn btn-primary">Save Changes</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
+     <?php include "modals/edit_book.php"; ?>
     <!-- Add Category Modal -->
-    <div id="add-category-modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Add New Category</h2>
-                <a href="#" class="close-modal">&times;</a>
-            </div>
-            <form>
-                <div class="form-group">
-                    <label for="category-name">Category Name</label>
-                    <input type="text" id="category-name" required>
-                </div>
-                <div class="form-group">
-                    <label for="category-description">Description</label>
-                    <textarea id="category-description"></textarea>
-                </div>
-                <div class="form-actions">
-                    <a href="#" class="btn btn-secondary">Cancel</a>
-                    <button type="submit" class="btn btn-primary">Add Category</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
+    <?php include "modals/add_category.php"; ?>
+    <!-- Edit Category Modal -->
+    <?php include "modals/Edit_category.php"; ?>
     <!-- Add Member Modal -->
-    <div id="add-member-modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Add New Member</h2>
-                <a href="#" class="close-modal">&times;</a>
-            </div>
-            <form>
-                <div class="form-group">
-                    <label for="member-name">Full Name</label>
-                    <input type="text" id="member-name" required>
-                </div>
-                <div class="form-group">
-                    <label for="member-email">Email</label>
-                    <input type="email" id="member-email" required>
-                </div>
-                <div class="form-group">
-                    <label for="member-phone">Phone Number</label>
-                    <input type="tel" id="member-phone" required>
-                </div>
-                <div class="form-group">
-                    <label for="member-address">Address</label>
-                    <textarea id="member-address"></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="member-type">Membership Type</label>
-                    <select id="member-type" required>
-                        <option value="">Select Type</option>
-                        <option value="student">Student</option>
-                        <option value="faculty">Faculty</option>
-                        <option value="regular">Regular</option>
-                    </select>
-                </div>
-                <div class="form-actions">
-                    <a href="#" class="btn btn-secondary">Cancel</a>
-                    <button type="submit" class="btn btn-primary">Add Member</button>
-                </div>
-            </form>
-        </div>
-    </div>
+     <?php include "modals/add_member.php"; ?>
 </body>
 </html>

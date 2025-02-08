@@ -1,4 +1,4 @@
-<?php require_once 'layouts/header.php'; ?>
+<?php require_once __DIR__ . '/../layouts/header.php'; ?>
 <main class="auth-container">
     <div class="auth-card">
         <h2>Welcome Back</h2>
@@ -38,4 +38,4 @@
         </p>
     </div>
 </main>
-<?php require_once 'layouts/footer.php' ?>
+<?php require_once __DIR__ . '/../layouts/footer.php' ?>

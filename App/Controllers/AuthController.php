@@ -28,7 +28,7 @@ class AuthController
 
             $errors = Validator::validateLogin($data);
             if (!empty($errors)) {
-                return view('login', ['errors' => $errors, 'old' => $data]);
+                return view('auth.login', ['errors' => $errors, 'old' => $data]);
             }
 
             $user = $this->user->findByEmail($data['email']);
@@ -44,7 +44,7 @@ class AuthController
             return $this->request->redirect('/');
         }
 
-        view('login');
+        view('auth.login');
     }
 
     public function register()
@@ -63,7 +63,7 @@ class AuthController
                 $errors['email'][] = "Email is already taken.";
             }
             if (!empty($errors)) {
-                return view('register', ['errors' => $errors, 'old' => $data]);
+                return view('auth.register', ['errors' => $errors, 'old' => $data]);
             }
 
             $userId = $this->user->createUser($data);
@@ -74,7 +74,7 @@ class AuthController
             return $this->request->redirect('/');
         }
 
-        view('register');
+        view('auth.register');
     }
 
     public function logout()
