@@ -1,4 +1,4 @@
-    <?php include 'layouts/header.php'; ?>
+    <?php include 'layout/header.php'; ?>
     <main>
         <!-- Hero Section -->
         <section class="hero" id="home">
@@ -90,4 +90,4 @@
             </div>
         </section>
     </main>
-    <?php require_once 'layouts/footer.php' ?>
+    <?php require_once 'layout/footer.php' ?>

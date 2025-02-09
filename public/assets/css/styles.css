@@ -524,15 +524,6 @@ th {
     background-color: #d5d5d5;
 }
 
-/* Content Section Styles */
-.content-section {
-    display: none;
-}
-
-.content-section:target {
-    display: block;
-}
-
 /* Hide dashboard when other sections are active */
 .content-section:target ~ .dashboard {
     display: none;

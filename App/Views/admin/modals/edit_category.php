@@ -1,4 +1,4 @@
-<div id="add-category-modal" class="modal">
+<div id="edit-category-modal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
                 <h2>Edit Category</h2>
@@ -15,7 +15,7 @@
                 </div>
                 <div class="form-actions">
                     <a href="#" class="btn btn-secondary">Cancel</a>
-                    <button type="submit" class="btn btn-primary">Add Category</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
                 </div>
             </form>
         </div>

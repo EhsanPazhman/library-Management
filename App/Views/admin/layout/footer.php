@@ -1,8 +1,7 @@
 
 <footer>
         <div class="footer-content">
-            <div class="contact-section">
-                <h3>Contact Us</h3>
+            <div class="contact-section">                <h3>Contact Us</h3>
                 <div class="social-links">
                     <a href="https://twitter.com/libraryhub" class="social-link">Twitter</a>
                     <a href="https://facebook.com/libraryhub" class="social-link">Facebook</a>

@@ -1,7 +1,7 @@
 <?php
 function site_url($uri)
 {
-    return BASE_URL . ltrim($uri, '/');
+    return BASE_URL . $uri;
 }
 function asset_url($uri)
 {

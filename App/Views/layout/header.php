@@ -33,7 +33,7 @@ require_once __DIR__ . "/../../../helpers/url-helpers.php";
                             <p><strong>Name:</strong> <?php echo htmlspecialchars($_SESSION['user']['name'] ?? 'Guest'); ?></p>
                             <p><strong>Email:</strong> <?php echo htmlspecialchars($_SESSION['user']['email'] ?? 'Unknown'); ?></p>
                             <?php if ($_SESSION['user']['role'] == 'admin') {
-                                echo '<a id="logout-link" href="/admin-panel">admin-panel</a>';
+                                echo '<a id="logout-link" href="/dashboard">admin-panel</a>';
                             } ?>
                         </div>
                         <a id="logout-link" href="/logout">Logout</a>
