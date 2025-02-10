@@ -2,5 +2,6 @@
 namespace App\Models;
 use App\Models\Contracts\BaseModel;
 class BookModel extends BaseModel{
-    protected $table = 'books';
+    protected string $table = 'books';
+    protected string $primaryKey = 'book_id';
 }

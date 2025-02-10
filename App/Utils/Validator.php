@@ -6,6 +6,14 @@ use App\Models\UserModel;
 
 class Validator
 {
+    public static function validateCategory($data)
+    {
+        $errors = [];
+        if (empty($data['category_name'])) {
+            $errors['category_name'][] = 'Category name is required';
+        }
+        return $errors;
+    }
     public static function validateRegister($data)
     {
         $errors = [];

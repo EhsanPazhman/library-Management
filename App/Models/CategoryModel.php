@@ -2,5 +2,6 @@
 namespace App\Models;
 use App\Models\Contracts\BaseModel;
 class CategoryModel extends BaseModel{
-   protected $table = 'categories';
+   protected string $table = 'categories';
+   protected string $primaryKey = 'category_id';
 }

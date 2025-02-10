@@ -63,13 +63,6 @@ document.addEventListener("DOMContentLoaded", function () {
             let phone = this.getAttribute("data-phone");
             let role = this.getAttribute("data-role");
 
-            console.log("User ID:", userId);
-            console.log("First Name:", firstName);
-            console.log("Last Name:", lastName);
-            console.log("Email:", email);
-            console.log("Phone:", phone);
-            console.log("Role:", role);
-
             document.getElementById("edit-member-id").value = userId;
             document.getElementById("edit-member-first-name").value = firstName;
             document.getElementById("edit-member-last-name").value = lastName;

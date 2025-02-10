@@ -7,15 +7,23 @@
             <form>
                 <div class="form-group">
                     <label for="book-title">Book Title</label>
-                    <input type="text" id="book-title" required>
+                    <input type="text" id="book-title">
                 </div>
                 <div class="form-group">
                     <label for="book-author">Author</label>
-                    <input type="text" id="book-author" required>
+                    <input type="text" id="book-author">
+                </div>
+                <div class="form-group">
+                    <label for="book-publisher">Publisher</label>
+                    <input type="text" id="book-publisher">
+                </div>
+                <div class="form-group">
+                    <label for="book-published">Published Year</label>
+                    <input type="text" id="book-published">
                 </div>
                 <div class="form-group">
                     <label for="book-category">Category</label>
-                    <select id="book-category" required>
+                    <select id="book-category">
                         <option value="">Select Category</option>
                         <option value="fiction">Fiction</option>
                         <option value="non-fiction">Non-Fiction</option>
@@ -25,11 +33,7 @@
                 </div>
                 <div class="form-group">
                     <label for="book-isbn">ISBN</label>
-                    <input type="text" id="book-isbn" required>
-                </div>
-                <div class="form-group">
-                    <label for="book-description">Description</label>
-                    <textarea id="book-description"></textarea>
+                    <input type="text" id="book-isbn">
                 </div>
                 <div class="form-actions">
                     <a href="#" class="btn btn-secondary">Cancel</a>

@@ -4,14 +4,11 @@
                 <h2>Edit Category</h2>
                 <a href="#" class="close-modal">&times;</a>
             </div>
-            <form>
+            <form action="/dashboard/edit-category" method="POST">
+            <input type="hidden" id="edit-category-id" name="category_id">
                 <div class="form-group">
                     <label for="category-name">Category Name</label>
-                    <input type="text" id="category-name" required>
-                </div>
-                <div class="form-group">
-                    <label for="category-description">Description</label>
-                    <textarea id="category-description"></textarea>
+                    <input type="text" id="edit-category-name" name="category_name">
                 </div>
                 <div class="form-actions">
                     <a href="#" class="btn btn-secondary">Cancel</a>
@@ -20,3 +17,16 @@
             </form>
         </div>
     </div>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".action-btn.edit").forEach(button => {
+        button.addEventListener("click", function () {
+            let categoryId = this.getAttribute("data-id");
+            let categoryName = this.getAttribute("data-category-name");
+            document.getElementById("edit-category-id").value = categoryId;
+            document.getElementById("edit-category-name").value = categoryName;
+        });
+    });
+});
+
+</script>

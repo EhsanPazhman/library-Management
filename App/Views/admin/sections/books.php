@@ -10,22 +10,26 @@
                 <tr>
                     <th>Book Title</th>
                     <th>Author</th>
+                    <th>Publisher</th>
+                    <th>Published Year</th>
                     <th>Category</th>
                     <th>Status</th>
                     <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
+            <?php foreach ($books as $book): ?>
                 <tr>
-                    <td>The Great Gatsby</td>
-                    <td>F. Scott Fitzgerald</td>
-                    <td>Fiction</td>
+                    <td><?= $book->title ?></td>
+                    <td><?= $book->author ?></td>
+                    <td><?= $book->publisher ?></td>
                     <td><span class="status borrowed">Borrowed</span></td>
                     <td class="actions">
                         <a href="#edit-book-modal" class="action-btn edit"><i class="fas fa-edit"></i></a>
                         <button class="action-btn delete"><i class="fas fa-trash"></i></button>
                     </td>
                 </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
     </div>
