@@ -1,4 +1,4 @@
-<?php include __DIR__ . '/../layouts/errors-header.php'; ?>
+<?php include __DIR__ . '/../layout/errors-header.php'; ?>
     <title>500 - Server Error</title>
 </head>
 <body>

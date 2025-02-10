@@ -6,13 +6,13 @@
             <nav>
                 <ul>
                     <li><a href="/dashboard"><i class="fas fa-chart-line"></i> Dashboard</a></li>
-                    <li><a href="/books"><i class="fas fa-book"></i> Books</a></li>
-                    <li><a href="/members"><i class="fas fa-users"></i> Members</a></li>
-                    <li><a href="/borrowings"><i class="fas fa-hand-holding"></i> Borrowings</a></li>
-                    <li><a href="/returns"><i class="fas fa-undo"></i> Returns</a></li>
-                    <li><a href="/categories"><i class="fas fa-tags"></i> Categories</a></li>
-                    <li><a href="/reports"><i class="fas fa-chart-bar"></i> Reports</a></li>
-                    <li><a href="/settings"><i class="fas fa-cog"></i> Settings</a></li>
+                    <li><a href="/dashboard/books"><i class="fas fa-book"></i> Books</a></li>
+                    <li><a href="/dashboard/members"><i class="fas fa-users"></i> Members</a></li>
+                    <li><a href="/dashboard/borrowings"><i class="fas fa-hand-holding"></i> Borrowings</a></li>
+                    <li><a href="/dashboard/returns"><i class="fas fa-undo"></i> Returns</a></li>
+                    <li><a href="/dashboard/categories"><i class="fas fa-tags"></i> Categories</a></li>
+                    <li><a href="/dashboard/reports"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                    <li><a href="/dashboard/settings"><i class="fas fa-cog"></i> Settings</a></li>
                 </ul>
             </nav>
         </aside>

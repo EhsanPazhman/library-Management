@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Utils;
 
 use App\Models\UserModel;
@@ -93,5 +94,19 @@ class Validator
     public static function validateEmail(string $email): bool
     {
         return filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
+    }
+    public static function validateEdit($data)
+    {
+        $errors = [];
+
+        if (!empty($data['email']) && !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+            $errors['email'] = "Invalid email format.";
+        }
+
+        if (!empty($data['phone_number']) && !preg_match('/^\d{10,15}$/', $data['phone_number'])) {
+            $errors['phone_number'] = "Invalid phone number.";
+        }
+
+        return $errors;
     }
 }

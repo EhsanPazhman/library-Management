@@ -3,7 +3,8 @@ namespace App\Models;
 use App\Models\Contracts\BaseModel;
 use PDO;
 class UserModel extends BaseModel{
-    protected $table = 'users';
+    protected string $table = 'users';
+    protected string $primaryKey = 'user_id';
     public function findByEmail(string $email, string $column = 'email'): ?array
 {
     $query = "SELECT * FROM {$this->table} WHERE {$column} = :email LIMIT 1";

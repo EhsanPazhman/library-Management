@@ -4,31 +4,34 @@
                 <h2>Add New Member</h2>
                 <a href="#" class="close-modal">&times;</a>
             </div>
-            <form>
+            <form action="/dashboard/add-member" method="POST">
                 <div class="form-group">
-                    <label for="member-name">Full Name</label>
-                    <input type="text" id="member-name" required>
+                    <label for="member-name">First Name</label>
+                    <input type="text" id="member-name" name="first_name">
+                </div>
+                <div class="form-group">
+                    <label for="member-name">Last Name</label>
+                    <input type="text" id="member-name" name="last_name">
                 </div>
                 <div class="form-group">
                     <label for="member-email">Email</label>
-                    <input type="email" id="member-email" required>
+                    <input type="text" id="member-email" name="email">
                 </div>
                 <div class="form-group">
                     <label for="member-phone">Phone Number</label>
-                    <input type="tel" id="member-phone" required>
+                    <input type="tel" id="member-phone" name="phone">
                 </div>
                 <div class="form-group">
-                    <label for="member-address">Address</label>
-                    <textarea id="member-address"></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="member-type">Membership Type</label>
-                    <select id="member-type" required>
-                        <option value="">Select Type</option>
-                        <option value="student">Student</option>
-                        <option value="faculty">Faculty</option>
-                        <option value="regular">Regular</option>
+                    <label for="member-type">Member Role</label>
+                    <select id="member-type" name="role">
+                        <option value="">Select Role</option>
+                        <option value="admin">Admin</option>
+                        <option value="user">User</option>
                     </select>
+                </div>
+                <div class="form-group">
+                    <label for="member-email">Password</label>
+                    <input type="text" id="member-email" name="password">
                 </div>
                 <div class="form-actions">
                     <a href="#" class="btn btn-secondary">Cancel</a>

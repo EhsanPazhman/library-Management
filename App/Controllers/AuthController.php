@@ -59,9 +59,6 @@ class AuthController
             ];
 
             $errors = Validator::validateRegister($data);
-            if ($this->user->existsByEmail($data['email'])) {
-                $errors['email'][] = "Email is already taken.";
-            }
             if (!empty($errors)) {
                 return view('auth.register', ['errors' => $errors, 'old' => $data]);
             }
