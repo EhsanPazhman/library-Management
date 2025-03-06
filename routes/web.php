@@ -14,6 +14,9 @@ Route::post('/dashboard/edit-member', 'Admin\MembersController@editMember');
 Route::post('/dashboard/add-category', 'Admin\CategoriesController@addCategory');
 Route::post('/dashboard/edit-category', 'Admin\CategoriesController@editCategory');
 
+Route::post('/dashboard/add-book', 'Admin\BooksController@addBook');
+Route::post('/dashboard/edit-book', 'Admin\BooksController@editBook');
+
 
 Route::add(['get', 'post'],'/register', 'AuthController@register');
 Route::add(['get', 'post'],'/login', 'AuthController@login');

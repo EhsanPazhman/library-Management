@@ -6,6 +6,30 @@ use App\Models\UserModel;
 
 class Validator
 {
+    public static function validateBook($data)
+    {
+        $errors = [];
+        if (empty($data['title'])) {
+            $errors['title'][] = "title is required.";
+        } 
+        if (empty($data['author'])) {
+            $errors['author'][] = "author is required.";
+        }
+        if (empty($data['publisher'])) {
+            $errors['publisher'][] = "publisher is required.";
+        }
+        if (empty($data['published_year'])) {
+            $errors['published_year'][] = "published_year is required.";
+        }
+        if (empty($data['category'])) {
+            $errors['category'][] = "category is required.";
+        }
+        if (empty($data['isbn'])) {
+            $errors['isbn'][] = "isbn is required.";
+        }
+
+        return $errors;
+    }
     public static function validateCategory($data)
     {
         $errors = [];

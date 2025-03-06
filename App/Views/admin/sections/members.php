@@ -1,20 +1,6 @@
 <?php include __DIR__ . '/../layout/all.php'; ?>
 <section id="members-section" class="content-section">
-    <?php if (!empty($errors)): ?>
-        <div class="errors">
-            <?php foreach ($errors as $fieldErrors): ?>
-                <?php foreach ($fieldErrors as $error): ?>
-                    <p style="color: red;"><?= htmlspecialchars($error) ?></p>
-                <?php endforeach; ?>
-            <?php endforeach; ?>
-        </div>
-    <?php endif; ?>
-    <?php if (!empty($_SESSION['success'])): ?>
-        <div class="flash-message"><?= ($_SESSION['success']) ?? null ?></div>
-    <?php
-        unset($_SESSION['success']);
-    endif;
-    ?>
+<?php include __DIR__ . '/../../errors/flash-errors.php'; ?>
     <div class="section-header">
         <h2 class="section-title">Library Members</h2>
         <a href="#add-member-modal" class="add-button">Add Member</a>

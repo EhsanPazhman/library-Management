@@ -3,15 +3,7 @@
     <div class="auth-card">
         <h2>Welcome Back</h2>
         <p class="auth-subtitle">Sign in to continue to LibraryHub</p>
-        <?php if (!empty($errors)): ?>
-            <div class="errors">
-                <?php foreach ($errors as $fieldErrors): ?>
-                    <?php foreach ($fieldErrors as $error): ?>
-                        <p style="color: red;"><?= htmlspecialchars($error) ?></p>
-                    <?php endforeach; ?>
-                <?php endforeach; ?>
-            </div>
-        <?php endif; ?>
+        <?php include __DIR__ . '/../errors/flash-errors.php'; ?>
         <form class="auth-form" action="/login" method="POST">
             <div class="form-group">
                 <label for="email">Email</label>
