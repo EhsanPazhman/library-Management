@@ -1,22 +1,23 @@
 <?php
+
 use Core\Route;
+
+// گروه اصلی برای مدیریت پیشوند و Namespace
+Route::group(['prefix' => 'dashboard', 'namespace' => 'Admin'], function () {
+    Route::get('/', 'DashboardController@index');
+    Route::get('/members', 'MembersController@index');
+    Route::get('/books', 'BooksController@index');
+    Route::get('/categories', 'CategoriesController@index');
+    
+    Route::group(['prefix' => 'add'], function () {
+        Route::post('/member', 'MembersController@addMember');
+        Route::post('/category', 'CategoriesController@addCategory');
+        Route::post('/book', 'BooksController@addBook');
+    });
+});
+
+// روتهای خارج از گروه
 Route::get('/', 'HomeController@index');
-Route::get('/dashboard', 'Admin\DashboardController@index');
-Route::get('/dashboard/members', 'Admin\MembersController@index');
-Route::get('/dashboard/books', 'Admin\BooksController@index');
-Route::get('/dashboard/categories', 'Admin\CategoriesController@index');
+Route::add(['get', 'post'], '/register', 'AuthController@register');
+Route::add(['get', 'post'], '/login', 'AuthController@login');
 Route::get('/logout', 'AuthController@logout');
-
-
-Route::post('/dashboard/add-member', 'Admin\MembersController@addMember');
-Route::post('/dashboard/edit-member', 'Admin\MembersController@editMember');
-
-Route::post('/dashboard/add-category', 'Admin\CategoriesController@addCategory');
-Route::post('/dashboard/edit-category', 'Admin\CategoriesController@editCategory');
-
-Route::post('/dashboard/add-book', 'Admin\BooksController@addBook');
-Route::post('/dashboard/edit-book', 'Admin\BooksController@editBook');
-
-
-Route::add(['get', 'post'],'/register', 'AuthController@register');
-Route::add(['get', 'post'],'/login', 'AuthController@login');
