@@ -4,7 +4,7 @@
                 <h2>Add New Member</h2>
                 <a href="#" class="close-modal">&times;</a>
             </div>
-            <form action="/dashboard/add-member" method="POST">
+            <form action="/dashboard/add/member" method="POST">
                 <div class="form-group">
                     <label for="member-name">First Name</label>
                     <input type="text" id="member-name" name="first_name">

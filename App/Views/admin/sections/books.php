@@ -34,9 +34,13 @@
                                     data-publisher="<?= htmlspecialchars($book->publisher, ENT_QUOTES, 'UTF-8') ?>"
                                     data-published_year="<?= htmlspecialchars($book->published_year, ENT_QUOTES, 'UTF-8') ?>"
                                     data-category="<?= htmlspecialchars($book->category, ENT_QUOTES, 'UTF-8') ?>"
-                                    data-isbn ="<?= htmlspecialchars($book->isbn, ENT_QUOTES, 'UTF-8') ?>">
+                                    data-isbn="<?= htmlspecialchars($book->isbn, ENT_QUOTES, 'UTF-8') ?>">
                                     <i class="fas fa-edit"></i></a>
-                                <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                <form action="delete/book/<?= $book->book_id ?>" method="POST">
+                                    <input type="hidden" name="_method" value="DELETE">
+                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                </form>
+                                </form>
                             </td>
                         </tr>
                 <?php endforeach;

@@ -4,7 +4,7 @@
             <h2>Edit Book</h2>
             <a href="#" class="close-modal">&times;</a>
         </div>
-        <form action="/dashboard/edit-book" method="POST">
+        <form action="/dashboard/edit/book" method="POST">
             <input type="hidden" id="edit-book-id" name="book_id">
             <div class="form-group">
                 <label for="edit-book-title">Book Title</label>

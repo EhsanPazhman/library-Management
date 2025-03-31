@@ -9,22 +9,19 @@ class Route {
     public static function add($methods, $uri, $action = null) {
         $methods = is_array($methods) ? $methods : [$methods];
         
-        // اعمال تنظیمات گروههای فعال
         $currentUri = $uri;
         $currentAction = $action;
         
-        foreach (self::$groups as $group) {
-            // افزودن پیشوند URI
+        // Process groups in reverse order
+        foreach (array_reverse(self::$groups) as $group) {
             if (isset($group['prefix'])) {
                 $currentUri = trim($group['prefix'], '/') . '/' . trim($currentUri, '/');
             }
-            // افزودن Namespace به کنترلر
             if (isset($group['namespace']) && is_string($currentAction)) {
                 $currentAction = $group['namespace'] . '\\' . $currentAction;
             }
         }
         
-        // نرمالسازی URI
         $currentUri = '/' . trim($currentUri, '/');
         
         self::$routes[] = [
@@ -50,6 +47,9 @@ class Route {
 
     public static function post($uri, $action = null) {
         self::add('post', $uri, $action);
+    }
+    public static function delete($uri, $action = null) {
+        self::add('delete', $uri, $action);
     }
 
     // ...

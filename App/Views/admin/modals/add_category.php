@@ -4,7 +4,7 @@
                 <h2>Add New Category</h2>
                 <a href="#" class="close-modal">&times;</a>
             </div>
-            <form action="/dashboard/add-category" method="POST">
+            <form action="/dashboard/add/category" method="POST">
                 <div class="form-group">
                     <label for="category-name">Category Name</label>
                     <input type="text" id="category-name" name="category_name">

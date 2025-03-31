@@ -93,7 +93,6 @@ public function editMember()
         if ($this->request->input('password')) {
             $updatedData['password'] = password_hash($this->request->input('password'), PASSWORD_DEFAULT);
         }
-
         // به‌روزرسانی فقط مقادیر تغییر کرده
         $this->membersModel->update($id, $updatedData);
         $_SESSION['success'] = "Member updated successfully!";

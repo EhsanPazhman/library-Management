@@ -26,8 +26,8 @@ class Request{
     public function params(){
         return $this->params;
     }
-    public function method(){
-        return $this->method;
+    public function method() {
+        return strtolower($_POST['_method'] ?? $_SERVER['REQUEST_METHOD']);
     }
     public function agent(){
         return $this->agent;

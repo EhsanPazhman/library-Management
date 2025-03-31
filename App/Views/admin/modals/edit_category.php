@@ -4,7 +4,7 @@
                 <h2>Edit Category</h2>
                 <a href="#" class="close-modal">&times;</a>
             </div>
-            <form action="/dashboard/edit-category" method="POST">
+            <form action="/dashboard/edit/category" method="POST">
             <input type="hidden" id="edit-category-id" name="category_id">
                 <div class="form-group">
                     <label for="category-name">Category Name</label>
