@@ -14,7 +14,10 @@
                         data-id="<?= $category->category_id ?>"
                         data-category-name="<?= htmlspecialchars($category->category_name, ENT_QUOTES, 'UTF-8') ?>">
                         <i class="fas fa-edit"></i></a>
-                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                        <form action="delete/category/<?= $category->category_id ?>" method="POST">
+                                    <input type="hidden" name="_method" value="DELETE">
+                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                </form>
                 </div>
         <?php endforeach;
         endif; ?>

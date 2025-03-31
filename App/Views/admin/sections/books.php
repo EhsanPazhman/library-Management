@@ -40,7 +40,6 @@
                                     <input type="hidden" name="_method" value="DELETE">
                                     <button class="action-btn delete"><i class="fas fa-trash"></i></button>
                                 </form>
-                                </form>
                             </td>
                         </tr>
                 <?php endforeach;
