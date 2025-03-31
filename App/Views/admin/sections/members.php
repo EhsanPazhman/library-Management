@@ -38,7 +38,10 @@
                                         data-role="<?= htmlspecialchars($member->role, ENT_QUOTES, 'UTF-8') ?>">
                                         <i class="fas fa-edit"></i>
                                     </a>
+                                    <form action="delete/member/<?= $member->user_id ?>" method="POST">
+                                    <input type="hidden" name="_method" value="DELETE">
                                     <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                </form>
                                 </td>
                             </tr>
                     <?php endforeach;

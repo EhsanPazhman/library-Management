@@ -101,5 +101,12 @@ public function editMember()
 
     return view('admin.sections.members');
 }
+public function deleteMember()
+{
+    $id = $this->request->get_route_param('id');
+    $this->membersModel->delete($id);
+    $_SESSION['success'] = "Member Successfully Deleted!";
+    return $this->request->redirect('dashboard/members');
+}
 
 }
