@@ -89,6 +89,33 @@ class Validator
 
         return $errors;
     }
+    public static function validateBorrow($data)
+{
+    $errors = [];
+
+    if (empty($data['user_id'])) {
+        $errors['user_id'][] = "User is required.";
+    }
+
+    if (empty($data['book_title'])) {
+        $errors['book_title'][] = "Book is required.";
+    }
+
+    if (empty($data['borrow_date'])) {
+        $errors['borrow_date'][] = "Borrow date is required.";
+    }
+
+    if (empty($data['return_date'])) {
+        $errors['return_date'][] = "Due date is required.";
+    }
+
+    if (!in_array($data['status'], ['borrowed', 'returned'])) {
+        $errors['status'][] = "Invalid status.";
+    }
+
+    return $errors;
+}
+
 
     public static function validateLogin($data)
     {

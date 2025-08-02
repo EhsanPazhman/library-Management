@@ -24,9 +24,7 @@ require_once __DIR__ . "/../../../helpers/url-helpers.php";
                     <li><a href="/login">Login</a></li>
                     <li><a href="/register">Register</a></li>
                 <?php else: ?>
-
                     <button id="profile-button">Profile</button>
-
                     <div id="profile-container">
                         <h2>User Profile</h2>
                         <div id="user-info">

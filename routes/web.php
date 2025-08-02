@@ -5,10 +5,13 @@ use Core\Route;
 Route::group(['prefix' => 'dashboard', 'namespace' => 'Admin'], function () {
     Route::get('/', 'DashboardController@index');
     Route::get('/members', 'MembersController@index');
+    Route::get('/borrowings', 'BorrowController@index');
     Route::get('/books', 'BooksController@index');
+    Route::post('/searchBook', 'BooksController@searchBook');
     Route::get('/categories', 'CategoriesController@index');
 
     Route::group(['prefix' => 'add'], function () {
+        Route::post('/borrow', 'BorrowController@addBorrow');
         Route::post('/member', 'MembersController@addMember');
         Route::post('/category', 'CategoriesController@addCategory');
         Route::post('/book', 'BooksController@addBook');

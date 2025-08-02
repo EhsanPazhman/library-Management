@@ -2,5 +2,6 @@
 namespace App\Models;
 use App\Models\Contracts\BaseModel;
 class PublisherModel extends BaseModel{
-    protected $table = 'publishers';
+    protected string $table = 'publishers';
+    protected string $primaryKey = 'publisher_id';
 }

@@ -41,7 +41,7 @@ class AuthController
 
             $this->setUserSession($user);
             $_SESSION['success'] = "Login successful!";
-            return $this->request->redirect('/');
+            return $this->request->redirect('');
         }
 
         view('auth.login');
@@ -64,11 +64,11 @@ class AuthController
             }
 
             $userId = $this->user->createUser($data);
-            $user = $this->user->findById($userId, 'user_id');
+            $user = (array) $this->user->findById($userId, 'user_id');
 
             $this->setUserSession($user);
             $_SESSION['success'] = "Registration successful!";
-            return $this->request->redirect('/');
+            return $this->request->redirect('');
         }
 
         view('auth.register');
@@ -78,13 +78,13 @@ class AuthController
     {
         session_unset();
         session_destroy();
-        return $this->request->redirect('/login');
+        return $this->request->redirect('login');
     }
 
     private function setUserSession(array $user)
     {
         $_SESSION['user'] = [
-            'id'    => $user['id'],
+            'id'    => $user['user_id'],
             'name'  => $user['first_name'] . ' ' . $user['last_name'],
             'email' => $user['email'],
             'role' => $user['role']
